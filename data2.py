@@ -4,8 +4,8 @@ import os
 import json
 
 # 设置文件路径
-txt_file_path = os.path.join(os.getcwd(), 'E:\大语言识别项目\省高速项目资料\GaosuProject\dataset', '隐患描述文档.txt')
-json_file_path = os.path.join(os.getcwd(), 'E:\大语言识别项目\省高速项目资料\GaosuProject\dataset','Standard_output.json')
+txt_file_path = os.path.join(os.getcwd(), '.\dataset', '隐患描述文档.txt')
+json_file_path = os.path.join(os.getcwd(), '.\dataset','Standard_output.json')
 
 # 初始化一个空字典用于存储图片名称和隐患描述
 data = {}

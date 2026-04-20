@@ -3,10 +3,10 @@ from collections import defaultdict
 import re  # 用于忽略标点差异
 
 # 读取JSON文件
-with open('E:\大语言识别项目\省高速项目资料\GaosuProject\dataset\gpt_output.json', 'r', encoding='utf-8') as file:
+with open('.\dataset\gpt_output.json', 'r', encoding='utf-8') as file:
     json_data1 = json.load(file)
 
-with open('E:\大语言识别项目\省高速项目资料\GaosuProject\dataset\gpt_output_4.json', 'r', encoding='utf-8') as file:
+with open('.\dataset\gpt_output_4.json', 'r', encoding='utf-8') as file:
     json_data2 = json.load(file)
 
 category_dict = {

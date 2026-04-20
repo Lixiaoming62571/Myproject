@@ -16,7 +16,7 @@ from PIL import Image
 import torchvision.transforms as transforms
 parser = argparse.ArgumentParser(prog='Chatgpt4 for test datasets', description='Use Chatgpt4 for identification of hidden dangers')
 parser.add_argument('--output_dir', type = str, default='./dataset')
-parser.add_argument('--image_dir', type = str, default='E:\大语言识别项目\省高速项目资料\隐患数据集\隐患图片')
+parser.add_argument('--image_dir', type = str, default='./dataset/隐患图片')
 parser.add_argument('--prompt_type', type = str, default='type_4', choices=['type_1', 'type_2', 'type_3', 'type_4'])
 parser.add_argument('--result_num', type = str, default='1', choices=['1,3,5'])
 parser.add_argument('--shuffle', type = bool, default=False)

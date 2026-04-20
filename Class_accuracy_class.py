@@ -3,7 +3,7 @@ from collections import defaultdict
 import re  # 用于忽略标点差异
 
 # 读取JSON文件
-with open('E:\大语言识别项目\省高速项目资料\GaosuProject\dataset\gpt4_lpips.json', 'r', encoding='utf-8') as file:
+with open('.\dataset\gpt4_lpips.json', 'r', encoding='utf-8') as file:
     json_data = json.load(file)
 
 # 定义隐患类别字典
@@ -75,7 +75,7 @@ for entry in json_data:
 overall_accuracy = total_correct / total_images if total_images > 0 else 0
 
 # 计算准确度并将结果写入文件
-with open('E:/大语言识别项目/省高速项目资料/GaosuProject/result/gpt4_lpips_result/gpt4_lpips_accuracy.txt', 'w', encoding='utf-8') as output_file:
+with open('./result/gpt4_lpips_result/gpt4_lpips_accuracy.txt', 'w', encoding='utf-8') as output_file:
     # 输出总的准确度
     output_file.write(f"所有图片的总预测准确度: {overall_accuracy:.2%}\n\n")
 

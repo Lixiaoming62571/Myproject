@@ -1,8 +1,8 @@
 import json
 
 # 定义输入输出文件路径
-glm_input_file = 'E:\大语言识别项目\省高速项目资料\GaosuProject\dataset\gpt4_lpips.json'
-output_file = 'E:/大语言识别项目/省高速项目资料/GaosuProject/result/gpt4_lpips_result/gpt4_lpips类别结果输出.txt'
+glm_input_file = '.\dataset\gpt4_lpips.json'
+output_file = './result/gpt4_lpips_result/gpt4_lpips类别结果输出.txt'
 
 # 安全隐患描述字典
 standard_descriptions = {

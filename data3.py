@@ -4,9 +4,9 @@ import json
 #标准输出
 
 # 定义输入输出文件路径
-glm_input_file = 'E:\大语言识别项目\省高速项目资料\GaosuProject\dataset\deepseek_lpips_type2.json'
-standard_input_file = 'E:\大语言识别项目\省高速项目资料\GaosuProject\dataset\Standard_output.json'
-output_file = 'E:/大语言识别项目/省高速项目资料/GaosuProject/result/deepseek_result/deepseek_lpips_type2结果输出.txt'
+glm_input_file = '.\dataset\deepseek_lpips_type2.json'
+standard_input_file = '.\dataset\Standard_output.json'
+output_file = './result/deepseek_result/deepseek_lpips_type2结果输出.txt'
 
 # 加载 JSON 文件
 with open(glm_input_file, 'r', encoding='utf-8') as f:

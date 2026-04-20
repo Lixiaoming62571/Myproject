@@ -37,7 +37,7 @@ def main():
     # 获取当前脚本所在目录
     current_dir = os.path.dirname(os.path.abspath(__file__))
     # 定义Glm文件夹的路径
-    input_dir = os.path.join(current_dir, 'E:\大语言识别项目\省高速项目资料\GaosuProject\deepseek_output_lpips/type_2/1')
+    input_dir = os.path.join(current_dir, '.\deepseek_output_lpips/type_2/1')
 
     # 检查Glm文件夹是否存在
     if not os.path.exists(input_dir):
@@ -91,7 +91,7 @@ def main():
             results.append(entry)
 
     # 定义输出JSON文件的路径
-    output_file = os.path.join('E:\大语言识别项目\省高速项目资料\GaosuProject\dataset', 'deepseek_lpips_type2.json')
+    output_file = os.path.join('.\dataset', 'deepseek_lpips_type2.json')
 
     # 将结果写入JSON文件
     try:

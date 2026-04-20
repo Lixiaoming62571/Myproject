@@ -148,7 +148,7 @@ import numpy as np
 from collections import defaultdict
 
 # 加载BERT模型和分词器
-path="E:/大语言识别项目/省高速项目资料/GaosuProject/bert-base-uncased"
+path="./bert-base-uncased"
 tokenizer = AutoTokenizer.from_pretrained(path)
 model = AutoModel.from_pretrained(path)
 

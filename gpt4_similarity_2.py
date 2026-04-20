@@ -14,12 +14,17 @@ import torch
 import lpips
 from PIL import Image
 import torchvision.transforms as transforms
+from dotenv import load_dotenv
 
-api_key = 'sk-vZwvGeDEuqsJCELzGgbrwlNhmNMQSkC3BvjOV5vsmzvCmZnH'
+load_dotenv()
+
+# 获取密钥
+api_key = os.getenv("OPENAI_API_KEY")
+
 
 parser = argparse.ArgumentParser(prog='Chatgpt4 for test datasets', description='Use Chatgpt4 for identification of hidden dangers')
 parser.add_argument('--output_dir', type = str, default='./gpt4_output_lpips')
-parser.add_argument('--image_dir', type = str, default='E:\大语言识别项目\省高速项目资料\隐患数据集\隐患图片')
+parser.add_argument('--image_dir', type = str, default='./dataset/隐患图片')
 parser.add_argument('--prompt_type', type = str, default='type_4', choices=['type_1', 'type_2', 'type_3', 'type_4'])
 parser.add_argument('--result_num', type = str, default='1', choices=['1,3,5'])
 parser.add_argument('--shuffle', type = bool, default=False)
@@ -112,6 +117,8 @@ def get_example(image_path, result_num, data):
     pic_path = example["图片地址"]
     type_text = example["隐患类别"]
     con_text = example["隐患描述"]
+    if not op.isabs(pic_path):
+        pic_path = op.join(args.image_dir, pic_path)
     base64_example = encode_image(pic_path)
 
     example_text = "隐患类别的共15类包括:['未按规定穿戴反光安全服', '高处作业未正确使用安全带', '配电箱未及时锁闭', '未按规定配置灭火器、消防设施等', " \

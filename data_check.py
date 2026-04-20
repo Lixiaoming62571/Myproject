@@ -3,7 +3,7 @@ import os
 import re
 import argparse
 parser = argparse.ArgumentParser(prog='database for check', description='Use example in database for check')
-parser.add_argument('--image_dir', type = str, default='E:/大语言识别项目/省高速项目资料/隐患数据集/隐患图片')
+parser.add_argument('--image_dir', type = str, default='./dataset/隐患图片')
 parser.add_argument('--output_dir', type = str, default='.')
 args = parser.parse_args()
 
@@ -82,5 +82,5 @@ def read_txt(inputpath):
 
 
 if __name__ == "__main__":
-    input_path = 'E:\大语言识别项目\省高速项目资料\隐患数据集\隐患描述文档.txt'
+    input_path = './dataset/隐患描述文档.txt'
     read_txt(input_path)

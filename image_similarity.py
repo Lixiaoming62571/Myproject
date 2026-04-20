@@ -1,10 +1,11 @@
 import torch
 from PIL import Image
 from transformers import CLIPImageProcessor, CLIPModel, CLIPTokenizer
+import os
 
 
 # Load the CLIP model
-model_path = "F:\CLIP"
+model_path = os.getenv("CLIP_MODEL_PATH", "./CLIP")
 model = CLIPModel.from_pretrained(model_path)
 
 preprocess = CLIPImageProcessor.from_pretrained(model_path)

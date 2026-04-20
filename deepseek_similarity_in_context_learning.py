@@ -10,14 +10,20 @@ import os
 import os.path as op
 
 from image_similarity import clip_img_score
+from dotenv import load_dotenv
+
+load_dotenv()
+
+# 获取密钥
+key = os.getenv("DEEPSEEK_API_KEY")
 
 parser = argparse.ArgumentParser(prog='glm-4v for test datasets', description='Use glm-4v for identification of hidden dangers')
 parser.add_argument('--output_dir', type = str, default='./deepseek_output')
-parser.add_argument('--image_dir', type = str, default='E:\大语言识别项目\省高速项目资料\隐患数据集\隐患图片')
+parser.add_argument('--image_dir', type = str, default='./dataset/隐患图片')
 parser.add_argument('--prompt_type', type = str, default='type_2', choices=['type_1', 'type_2', 'type_3'])
 parser.add_argument('--result_num', type = str, default='1', choices=['1,3,5'])
 parser.add_argument('--shuffle', type = bool, default=False)
-parser.add_argument('--data_check_path',type = str,default='E:\大语言识别项目\省高速项目资料\GaosuProject\data_check.json')
+parser.add_argument('--data_check_path',type = str,default='.\data_check.json')
 args = parser.parse_args()
 image_cat_name = {
     '1':'未按规定穿戴反光安全服',
@@ -72,6 +78,8 @@ def get_example(image_path, result_num, data):
     pic_path = example["图片地址"]
     type_text = example["隐患类别"]
     con_text = example["隐患描述"]
+    if not op.isabs(pic_path):
+        pic_path = op.join(args.image_dir, pic_path)
     base64_example = encode_image(pic_path)
     print(pic_path)
 
@@ -206,7 +214,7 @@ if __name__ == '__main__':
         prompt = get_prompt(args.prompt_type, args.result_num)
         print(example_answer)
         client = OpenAI(
-            api_key='sk-brklsirsyyvpzgdzdpogxzmkbnmhjmayhcvhfvydohkoyyxa',  # 从https://cloud.siliconflow.cn/account/ak获取
+            api_key=key,  # 从https://cloud.siliconflow.cn/account/ak获取
             base_url="https://api.siliconflow.cn/v1"
         )
 

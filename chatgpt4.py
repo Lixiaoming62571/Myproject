@@ -7,16 +7,21 @@ import os
 import os.path as op
 import json
 import ipdb
+from dotenv import load_dotenv
 
-api_key = 'sk-vZwvGeDEuqsJCELzGgbrwlNhmNMQSkC3BvjOV5vsmzvCmZnH'
+load_dotenv()
+
+# 获取密钥
+api_key = os.getenv("OPENAI_API_KEY")
+
 
 parser = argparse.ArgumentParser(prog='Chatgpt4 for test datasets', description='Use Chatgpt4 for identification of hidden dangers')
 parser.add_argument('--output_dir', type = str, default='./gpt4_output')
-parser.add_argument('--image_dir', type = str, default='E:\大语言识别项目\省高速项目资料\隐患数据集\隐患图片')
+parser.add_argument('--image_dir', type = str, default='./dataset/隐患图片')
 parser.add_argument('--prompt_type', type = str, default='type_1', choices=['type_1', 'type_2', 'type_3', 'type_4'])
 parser.add_argument('--result_num', type = str, default='1', choices=['1,3,5'])
 parser.add_argument('--shuffle', type = bool, default=False)
-parser.add_argument('--data_check_path',type = str,default='E:\大语言识别项目\省高速项目资料\GaosuProject\data_check.json')
+parser.add_argument('--data_check_path',type = str,default='./data_check.json')
 args = parser.parse_args()
 
 # Function to encode the image
@@ -39,6 +44,8 @@ def get_prompt(prompt_type, result_num):
     pic_path = example["图片地址"]
     type_text = example["隐患类别"]
     con_text = example["隐患描述"]
+    if not op.isabs(pic_path):
+        pic_path = op.join(args.image_dir, pic_path)
     base64_example = encode_image(pic_path)
     if prompt_type == 'type_1':
         prompt = f"作为一个工地隐患检查人员，你的任务是根据施工工地图片，写出{result_num}条最明显的隐患类别，然后写出对应的隐患描述和整改意见。"

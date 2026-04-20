@@ -20,7 +20,7 @@
 # }
 
 # # 假设你的json数据是保存在文件data.json中
-# with open('/mnt/Data-Processing/Data/Glm_output.json', 'r', encoding='utf-8') as f:
+# with open('./dataset/Glm_output.json', 'r', encoding='utf-8') as f:
 #     data = json.load(f)
 
 # # 统计正确和总数
@@ -67,11 +67,11 @@ category_mapping = {
 }
 
 # 假设你的json数据是保存在文件data.json中
-with open('E:\大语言识别项目\省高速项目资料\GaosuProject\dataset\deepseek_lpips_type2.json', 'r', encoding='utf-8') as f:
+with open('.\dataset\deepseek_lpips_type2.json', 'r', encoding='utf-8') as f:
     data = json.load(f)
 
 # 创建一个文件，将输出写入其中
-with open('E:/大语言识别项目/省高速项目资料/GaosuProject/result/deepseek_result/deepseek_lpips_output.txt', 'w', encoding='utf-8') as output_file:
+with open('./result/deepseek_result/deepseek_lpips_output.txt', 'w', encoding='utf-8') as output_file:
     # 统计正确和总数
     correct_count = 0
     total_count = len(data)

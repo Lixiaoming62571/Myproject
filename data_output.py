@@ -7,6 +7,12 @@ import ipdb
 import os
 import os.path as op
 import re
+from dotenv import load_dotenv
+
+load_dotenv()
+
+# 获取密钥
+api_key = os.getenv("ZHIPU_API_KEY")
 
 prompt="隐患类别的共15类包括:['未按规定穿戴反光安全服', '高处作业未正确使用安全带', '配电箱未及时锁闭', '未按规定配置灭火器、消防设施等', " \
                  "'现场防护栏等安全防护设施缺失、破损或设置不规范', '设备安全防护设施、装置缺失或失效', '起重吊装设备钢丝绳磨损、断丝严重，搭接长度不足', " \
@@ -37,7 +43,7 @@ def read_txt(inputpath):
 
                 print(title)
                 print(context)
-                client = ZhipuAI(api_key="5361544a8386e5882012fb18ecdee20a.kzHTUhFehJIqHPKi")  # 填写您自己的APIKey
+                client = ZhipuAI(api_key)  # 填写您自己的APIKey
 
                 response = client.chat.completions.create(
                     model="glm-4v-plus",  # 填写需要调用的模型名称
@@ -63,5 +69,5 @@ def read_txt(inputpath):
 
 
 if __name__ == "__main__":
-    input_path = 'E:\大语言识别项目\省高速项目资料\隐患数据集\隐患描述文档.txt'
+    input_path = './dataset/隐患描述文档.txt'
     read_txt(input_path)
